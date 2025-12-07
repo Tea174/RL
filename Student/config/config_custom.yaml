@@ -1,0 +1,12 @@
+environment: "CartPole-v1"
+algorithm: "DQN"
+timesteps: 200000
+checkpoint_freq: 10000
+num_trials: 3
+
+# Custom reward parameters
+reward_config:
+  angle_weight: 2.0
+  position_weight: 1.0
+  velocity_weight: 0.1
+  stability_bonus: 0.5
