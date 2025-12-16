@@ -21,5 +21,23 @@
 - Maximum reward per episode: 500
 
 ## Challenges
+- Sparse reward: +1 per timestep provides no feedback on HOW to balance
 - Delayed rewards (only know failure when pole falls)
 - Need to balance competing objectives (center cart vs stabilize pole)
+
+-----------------------------------------------------------------------------
+### Results:
+- Custom reward achieved 192 ± 18 (vs baseline 366 ± 125)
+- **Lower variance** → More stable/consistent learning
+- **Lower mean** → Overly aggressive penalties reduced performance
+
+### Analysis:
+The custom reward successfully reduced training variance by 86% 
+(18 vs 125), indicating more reliable learning. However, the 
+aggressive penalty weights (-2.0 for angle) reduced overall 
+performance by 48%. 
+
+### Conclusion:
+Custom reward improved **stability** but hurt **performance**. 
+Future work should tune penalty weights (reduce to -0.5 for angle) 
+to maintain both stability and high performance.

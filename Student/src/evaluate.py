@@ -149,24 +149,33 @@ def visualize_results(results, mode="baseline", save=True):
 
 
 if __name__ == '__main__':
-    # Evaluate baseline models
+    # 1. Evaluate baseline
     baseline_results = evaluate_all_trials(
         env_id="CartPole-v1",
         algorithm="DQN",
         episodes=100,
         mode="baseline"
     )
-
-    # Visualize baseline results
     if baseline_results:
         visualize_results(baseline_results, mode="baseline")
 
-    # Uncomment after training custom reward models:
-    # custom_results = evaluate_all_trials(
-    #     env_id="CartPole-v1",
-    #     algorithm="DQN",
-    #     episodes=100,
-    #     mode="custom"
-    # )
-    # if custom_results:
-    #     visualize_results(custom_results, mode="custom")
+    # 2. Evaluate custom reward
+    custom_results = evaluate_all_trials(
+        env_id="CartPole-v1",
+        algorithm="DQN",
+        episodes=100,
+        mode="custom"
+    )
+    if custom_results:
+        visualize_results(custom_results, mode="custom")
+
+    # 3. Evaluate extension algorithms
+    for algo in ["DQN", "PPO", "A2C"]:
+        results = evaluate_all_trials(
+            env_id="CartPole-v1",
+            algorithm=algo,
+            episodes=100,
+            mode="algorithm_comparison"
+        )
+        if results:
+            visualize_results(results, mode=f"algorithm_comparison_{algo}")
